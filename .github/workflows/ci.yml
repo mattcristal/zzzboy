@@ -26,7 +26,7 @@ jobs:
         uses: mlugg/setup-zig@v2
 
       - name: Run prek hooks (hygiene, syntax guardrails, zig fmt)
-        uses: j178/prek-action@v3
+        uses: j178/prek-action@v3.1.2
         with:
           extra-args: --all-files --skip zig-build-test
 
