@@ -1,0 +1,80 @@
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  # Repository & Git hygiene
+  { id = "forbid-new-submodules" },
+  { id = "check-added-large-files", args = ["--maxkb=512"] },
+  { id = "check-merge-conflict" },
+  { id = "check-case-conflict" },
+  { id = "check-illegal-windows-names" },
+  { id = "check-symlinks" },
+  { id = "destroyed-symlinks" },
+  { id = "detect-private-key" },
+  { id = "check-executables-have-shebangs" },
+  { id = "check-shebang-scripts-are-executable" },
+  { id = "check-vcs-permalinks" },
+
+  # Text & config formatting/validation (skip binary ROM/image fixtures)
+  { id = "fix-byte-order-marker", exclude = '^tests/fixtures/.*\.(gb|gbc|ppm|pgm|png)$' },
+  { id = "trailing-whitespace", exclude = '^tests/fixtures/.*\.(gb|gbc|ppm|pgm|png)$' },
+  { id = "end-of-file-fixer", exclude = '^tests/fixtures/.*\.(gb|gbc|ppm|pgm|png)$' },
+  { id = "mixed-line-ending", args = ["--fix=lf"], exclude = '^tests/fixtures/.*\.(gb|gbc|ppm|pgm|png)$' },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "check-xml" },
+
+  # Zig 0.17.1 syntax guardrails (see agents.md)
+  {
+    id = "deny-pattern",
+    name = "zig 0.17 syntax guardrails",
+    files = '\.zig$',
+    args = [
+      '@cImport\b',
+      'std\.builtin\b',
+      '\bDebugAllocator\b',
+      '\bGeneralPurposeAllocator\b',
+      '\busingnamespace\b',
+      'void\{\}',
+      'errdefer\s*\|',
+    ],
+  },
+
+  # Keep gb_core pure Zig with zero OS, file, or UI imports
+  {
+    id = "deny-pattern",
+    name = "gb_core purity (no OS/file/UI imports)",
+    files = '^src/core(\.zig|/.*\.zig)$',
+    args = [
+      'std\.Io\b',
+      'std\.fs\b',
+      'std\.os\b',
+      'std\.posix\b',
+      'std\.process\b',
+      'std\.c\b',
+      '@import\("sokol',
+    ],
+  },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "zig-fmt",
+    name = "zig fmt --check",
+    language = "system",
+    entry = "zig fmt --check",
+    files = '\.(zig|zon)$',
+  },
+  {
+    id = "zig-build-test",
+    name = "zig build test",
+    language = "system",
+    entry = "zig build test",
+    files = '(\.(zig|zon)$|^tests/fixtures/)',
+    pass_filenames = false,
+  },
+]
