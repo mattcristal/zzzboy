@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    name: Lint & Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Zig (from build.zig.zon)
+        uses: mlugg/setup-zig@v2
+
+      - name: Run prek hooks (hygiene, syntax guardrails, zig fmt)
+        uses: j178/prek-action@v3.1.2
+        with:
+          extra-args: --all-files --skip zig-build-test
+
+  test:
+    name: Build & Test (${{ matrix.os }}, ${{ matrix.optimize }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            optimize: Debug
+          - os: macos-latest
+            optimize: Debug
+          - os: windows-latest
+            optimize: Debug
+          - os: ubuntu-latest
+            optimize: ReleaseSafe
+          - os: ubuntu-latest
+            optimize: ReleaseFast
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Zig (from build.zig.zon)
+        uses: mlugg/setup-zig@v2
+
+      - name: Build
+        run: zig build -Doptimize=${{ matrix.optimize }}
+
+      - name: Test
+        run: zig build test -Doptimize=${{ matrix.optimize }}
+
+  core-freestanding:
+    name: Core Portability (wasm32-freestanding)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Zig (from build.zig.zon)
+        uses: mlugg/setup-zig@v2
+
+      - name: Check gb_core freestanding (Debug)
+        run: zig build check-core-freestanding -Doptimize=Debug
+
+      - name: Check gb_core freestanding (ReleaseSafe)
+        run: zig build check-core-freestanding -Doptimize=ReleaseSafe

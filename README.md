@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://ziglang.org/"><img src="https://img.shields.io/badge/zig-0.17.1-F7A41D?style=flat-square&logo=zig&logoColor=141418&labelColor=1E1E26" alt="Zig 0.17.1" /></a>
+  <a href="https://github.com/mattcristal/zzzboy/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mattcristal/zzzboy/ci.yml?branch=main&style=flat-square&label=ci&labelColor=1E1E26" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F7A41D?style=flat-square&labelColor=1E1E26" alt="MIT License" /></a>
 </p>
 

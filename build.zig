@@ -73,4 +73,63 @@ pub fn build(b: *std.Build) void {
     test_step.dependOn(&run_core_tests.step);
     test_step.dependOn(&run_cli_tests.step);
     test_step.dependOn(&run_smoke_rom.step);
+
+    // Compiler-enforced portability check: ensure gb_core compiles cleanly for a
+    // freestanding target with zero OS, filesystem, or UI dependencies.
+    const freestanding_target = b.resolveTargetQuery(.{
+        .cpu_arch = .wasm32,
+        .os_tag = .freestanding,
+    });
+    const gb_core_freestanding_mod = b.createModule(.{
+        .root_source_file = b.path("src/core.zig"),
+        .target = freestanding_target,
+        .optimize = optimize,
+    });
+    const freestanding_check_files = b.addWriteFiles();
+    const freestanding_check_src = freestanding_check_files.add("freestanding_check.zig",
+        \\const gb_core = @import("gb_core");
+        \\
+        \\fn refAllDeclsRecursive(comptime T: type) void {
+        \\    const decl_names = switch (@typeInfo(T)) {
+        \\        .@"struct" => |info| info.decl_names,
+        \\        .@"enum" => |info| info.decl_names,
+        \\        .@"union" => |info| info.decl_names,
+        \\        .@"opaque" => |info| info.decl_names,
+        \\        else => return,
+        \\    };
+        \\    inline for (decl_names) |decl_name| {
+        \\        const value = @field(T, decl_name);
+        \\        if (@TypeOf(value) == type) {
+        \\            refAllDeclsRecursive(value);
+        \\        } else {
+        \\            _ = &@field(T, decl_name);
+        \\        }
+        \\    }
+        \\}
+        \\
+        \\export fn _zzzboy_freestanding_check() void {
+        \\    comptime refAllDeclsRecursive(gb_core);
+        \\    var core: gb_core.Core = .{};
+        \\    core.loadRom(&.{ 0x00, 0x40 });
+        \\    _ = core.step();
+        \\}
+        \\
+    );
+    const freestanding_check_mod = b.createModule(.{
+        .root_source_file = freestanding_check_src,
+        .target = freestanding_target,
+        .optimize = optimize,
+        .imports = &.{
+            .{ .name = "gb_core", .module = gb_core_freestanding_mod },
+        },
+    });
+    const freestanding_check_obj = b.addObject(.{
+        .name = "gb_core_freestanding_check",
+        .root_module = freestanding_check_mod,
+    });
+    const check_core_step = b.step(
+        "check-core-freestanding",
+        "Verify gb_core compiles cleanly for wasm32-freestanding",
+    );
+    check_core_step.dependOn(&freestanding_check_obj.step);
 }

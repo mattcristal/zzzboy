@@ -1,0 +1,9 @@
+# Normalize text files to LF (matches prek.toml mixed-line-ending rule)
+* text=auto eol=lf
+
+# Treat ROMs and image fixtures strictly as binary so Git never corrupts bytes with CRLF on Windows
+*.gb binary -eol
+*.gbc binary -eol
+*.ppm binary -eol
+*.pgm binary -eol
+*.png binary -eol
