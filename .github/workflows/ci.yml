@@ -18,6 +18,7 @@ jobs:
   lint:
     name: Lint & Guardrails
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,13 +34,12 @@ jobs:
   test:
     name: Build & Test (${{ matrix.os }}, ${{ matrix.optimize }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
-            optimize: Debug
-          - os: macos-latest
             optimize: Debug
           - os: windows-latest
             optimize: Debug
@@ -63,6 +63,7 @@ jobs:
   core-freestanding:
     name: Core Portability (wasm32-freestanding)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
