@@ -1,0 +1,13 @@
+## Project Rules (Zig 0.17.1)
+- **Toolchain:** Target Zig `0.17.1` strictly. Fix `build.zig` errors before `src/` errors (0.17 separates the build configurer and maker).
+- **Architecture:** Keep `gb_core` pure Zig with zero OS, file, or UI imports. Store all emulator state in a flat, pointer-free struct for instant snapshot copies.
+- **Bus timing:** Advance timers, DMA, and PPU by 1 M-cycle (4 T-cycles) inside every CPU memory read, write, or internal delay.
+- **Registers & Endianness (0.17 rules):**
+  - Use `packed struct(u8)` for 8-bit hardware registers; convert via `@backingInt` / `@fromBackingInt` (do NOT use `@intFromEnum` / `@enumFromInt`).
+  - Never use `@bitCast` on `extern struct`, `extern union`, or raw ROM/RAM byte slices (disallowed or logical-bit-ordered in 0.17). Decode multibyte values explicitly with `std.mem.readInt(..., .little)`.
+- **Zig 0.17 Syntax Guardrails:**
+  - Do NOT use `@cImport` (removed in 0.17); use `b.addTranslateC` in `build.zig` or native Zig packages like `sokol-zig`.
+  - Use `std.heap.SafeAllocator` instead of `DebugAllocator` / `GeneralPurposeAllocator`.
+  - Use `std.lang` instead of `std.builtin`.
+  - Use `@splat(0)` instead of `**` array repetition.
+  - Do NOT use `errdefer |err|` captures, `void{}`, `usingnamespace`, or `async`/`await`.
