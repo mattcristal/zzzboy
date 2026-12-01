@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="zzzboy — Pure Zig Game Boy Emulator">
+  <defs>
+    <!-- Card background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191920"/>
+      <stop offset="100%" stop-color="#111116"/>
+    </linearGradient>
+
+    <!-- Subtle LCD inner tone -->
+    <linearGradient id="lcdGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221E15"/>
+      <stop offset="100%" stop-color="#16140F"/>
+    </linearGradient>
+
+    <!-- Subtle scanlines pattern -->
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#FFFFFF" fill-opacity="0.018"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Dark Hardware Plate -->
+  <rect x="6" y="6" width="748" height="188" rx="18" fill="url(#bgGrad)" stroke="#2A2A34" stroke-width="2"/>
+  <rect x="7" y="7" width="746" height="186" rx="17" fill="url(#scanlines)"/>
+
+  <!-- Zig-style beveled corner accents -->
+  <polygon points="22,20 46,20 41,25 27,25 27,39 22,44" fill="#F7A41D" opacity="0.8"/>
+  <polygon points="738,180 714,180 719,175 733,175 733,161 738,156" fill="#F7A41D" opacity="0.8"/>
+
+  <!-- Subtle top-right hardware status dots -->
+  <circle cx="712" cy="28" r="2.5" fill="#2E2E3A"/>
+  <circle cx="724" cy="28" r="2.5" fill="#2E2E3A"/>
+  <circle cx="736" cy="28" r="2.5" fill="#F7A41D"/>
+
+  <!-- ========================================================= -->
+  <!-- LEFT EMBLEM: Zig-Style Geometric DMG Game Boy             -->
+  <!-- ========================================================= -->
+  <g id="emblem" transform="translate(60, 27)">
+    <!-- Drop shadow -->
+    <path d="M 10,6 L 100,6 Q 106,6 106,12 L 106,126 L 84,148 L 10,148 Q 4,148 4,142 L 4,12 Q 4,6 10,6 Z" fill="#000000" opacity="0.45"/>
+
+    <!-- Main Game Boy Chassis in signature flat Zig Amber (#F7A41D) -->
+    <path d="M 8,0 L 96,0 Q 104,0 104,8 L 104,124 L 82,146 L 8,146 Q 0,146 0,138 L 0,8 Q 0,0 8,0 Z" fill="#F7A41D"/>
+
+    <!-- Subtle top highlight bevel -->
+    <path d="M 8,0 L 96,0 Q 103,0 104,6 L 104,8 Q 103,2 96,2 L 8,2 Q 1,2 0,8 L 0,6 Q 1,0 8,0 Z" fill="#FFD074" opacity="0.55"/>
+
+    <!-- Classic DMG top ridge grooves -->
+    <rect x="0" y="9" width="104" height="2" fill="#141418" opacity="0.32"/>
+    <rect x="12" y="0" width="2" height="9" fill="#141418" opacity="0.32"/>
+    <rect x="90" y="0" width="2" height="9" fill="#141418" opacity="0.32"/>
+
+    <!-- Recessed Dark Screen Bezel (with chamfered bottom-right) -->
+    <path d="M 12,17 L 92,17 Q 95,17 95,20 L 95,74 L 86,83 L 12,83 Q 9,83 9,80 L 9,20 Q 9,17 12,17 Z" fill="#141418"/>
+
+    <!-- Battery Power LED -->
+    <circle cx="15.5" cy="46" r="2.4" fill="#F7A41D"/>
+
+    <!-- Inner LCD Screen Window -->
+    <rect x="23" y="24" width="64" height="51" rx="2" fill="url(#lcdGrad)" stroke="#332B1A" stroke-width="1"/>
+
+    <!-- Iconic Zig Lightning-Z Emblem inside the LCD Screen -->
+    <g transform="translate(31, 32.5)" fill="#F7A41D">
+      <!-- Left notched bracket -->
+      <polygon points="0,5 12,5 9,10 6,10 6,24 9,24 6,29 0,29"/>
+      <!-- Right notched bracket -->
+      <polygon points="48,5 42,5 39,10 42,10 42,24 39,24 36,29 48,29"/>
+      <!-- Top & bottom bars of Z -->
+      <polygon points="15,5 34,5 31,10 12,10"/>
+      <polygon points="17,24 36,24 33,29 14,29"/>
+      <!-- Continuous razor-sharp lightning diagonal -->
+      <polygon points="32,0 38.5,0 18.5,34 12,34"/>
+    </g>
+
+    <!-- D-Pad (sharp geometric dark cutout) -->
+    <g fill="#141418">
+      <rect x="21" y="94" width="9" height="27" rx="1.5"/>
+      <rect x="12" y="103" width="27" height="9" rx="1.5"/>
+      <circle cx="25.5" cy="107.5" r="2.6" fill="#2A2317"/>
+    </g>
+
+    <!-- A & B Buttons (classic DMG diagonal tilt) -->
+    <circle cx="67" cy="111" r="6.8" fill="#141418"/>
+    <circle cx="85" cy="102" r="6.8" fill="#141418"/>
+    <circle cx="67" cy="111" r="3" fill="#2A2317"/>
+    <circle cx="85" cy="102" r="3" fill="#2A2317"/>
+
+    <!-- SELECT & START angled pills (pure polygons for universal SVG rendering) -->
+    <polygon points="36,133 46,128.5 47.5,131.5 37.5,136" fill="#141418"/>
+    <polygon points="50,133 60,128.5 61.5,131.5 51.5,136" fill="#141418"/>
+
+    <!-- Speaker Grille Slits (45° diagonal cuts parallel to chamfer) -->
+    <g stroke="#141418" stroke-width="2.3" stroke-linecap="round">
+      <line x1="74" y1="132" x2="82" y2="124"/>
+      <line x1="80" y1="136" x2="88" y2="128"/>
+      <line x1="86" y1="137" x2="94" y2="129"/>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT WORDMARK: Custom Geometric Vector "ZZZBOY"          -->
+  <!-- Grid: y = 46..118 (H = 72), signature flat Zig Amber      -->
+  <!-- ========================================================= -->
+  <g id="wordmark">
+    <!-- Z #1 (x = 216..280) — Continuous razor-sharp Zig Lightning-Z -->
+    <g transform="translate(216, 46)" fill="#F7A41D">
+      <!-- Top horizontal bar with beveled left edge -->
+      <polygon points="4,0 62,0 53.5,14 0,14"/>
+      <!-- Bottom horizontal bar with beveled right edge -->
+      <polygon points="10.5,58 64,58 60,72 2,72"/>
+      <!-- Main diagonal body -->
+      <polygon points="46,0 64,0 20,72 2,72"/>
+      <!-- Seamless Zig lightning overhang tips (exact same slope -44/72) -->
+      <polygon points="57.7,-6 67.7,-6 64,0 54,0"/>
+      <polygon points="2,72 12,72 8.3,78 -1.7,78"/>
+    </g>
+
+    <!-- Z #2 (x = 296..360) -->
+    <g transform="translate(296, 46)" fill="#F7A41D">
+      <polygon points="4,0 62,0 53.5,14 0,14"/>
+      <polygon points="10.5,58 64,58 60,72 2,72"/>
+      <polygon points="46,0 64,0 20,72 2,72"/>
+      <polygon points="57.7,-6 67.7,-6 64,0 54,0"/>
+      <polygon points="2,72 12,72 8.3,78 -1.7,78"/>
+    </g>
+
+    <!-- Z #3 (x = 376..440) -->
+    <g transform="translate(376, 46)" fill="#F7A41D">
+      <polygon points="4,0 62,0 53.5,14 0,14"/>
+      <polygon points="10.5,58 64,58 60,72 2,72"/>
+      <polygon points="46,0 64,0 20,72 2,72"/>
+      <polygon points="57.7,-6 67.7,-6 64,0 54,0"/>
+      <polygon points="2,72 12,72 8.3,78 -1.7,78"/>
+    </g>
+
+    <!-- B (x = 464..528) — Chamfered Geometric Off-White -->
+    <g transform="translate(464, 46)" fill="#F3F4F6">
+      <path fill-rule="evenodd" d="
+        M 0,0 L 52,0 L 64,12 L 64,28 L 56,35 L 64,42 L 64,60 L 52,72 L 0,72 Z
+        M 15,13 L 15,30 L 45,30 L 50,25 L 50,18 L 45,13 Z
+        M 15,42 L 15,59 L 45,59 L 50,54 L 50,47 L 45,42 Z
+      "/>
+    </g>
+
+    <!-- O (x = 544..608) — Chamfered Geometric Off-White -->
+    <g transform="translate(544, 46)" fill="#F3F4F6">
+      <path fill-rule="evenodd" d="
+        M 12,0 L 52,0 L 64,12 L 64,60 L 52,72 L 12,72 L 0,60 L 0,12 Z
+        M 19,14 L 15,18 L 15,54 L 19,58 L 45,58 L 49,54 L 49,18 L 45,14 Z
+      "/>
+    </g>
+
+    <!-- Y (x = 624..690) — Sharp Geometric Off-White -->
+    <g transform="translate(624, 46)" fill="#F3F4F6">
+      <polygon points="0,0 18,0 33,28 48,0 66,0 41,42 41,72 25,72 25,42"/>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- SUBTITLE / HARDWARE SPEC BAR                              -->
+  <!-- ========================================================= -->
+  <g transform="translate(216, 146)">
+    <!-- Zig Amber accent slashes -->
+    <polygon points="0,12 7.5,0 13.5,0 6,12" fill="#F7A41D"/>
+    <polygon points="10,12 17.5,0 23.5,0 16,12" fill="#F7A41D" opacity="0.45"/>
+
+    <!-- Monospace technical tagline -->
+    <text x="34" y="10.5" fill="#A1A1B0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2.4">
+      PURE ZIG 0.17 <tspan fill="#F7A41D">//</tspan> GAME BOY EMULATOR
+    </text>
+  </g>
+</svg>
