@@ -14,6 +14,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+env:
+  ZIG_VERSION: "0.17.1"
+
 jobs:
   lint:
     name: Lint & Guardrails
@@ -23,8 +26,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Zig (from build.zig.zon)
-        uses: mlugg/setup-zig@v2
+      - name: Setup Zig
+        uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            zig = "${{ env.ZIG_VERSION }}"
 
       - name: Run prek hooks (hygiene, syntax guardrails, zig fmt)
         uses: j178/prek-action@v3.1.2
@@ -51,8 +58,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Zig (from build.zig.zon)
-        uses: mlugg/setup-zig@v2
+      - name: Setup Zig
+        uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            zig = "${{ env.ZIG_VERSION }}"
 
       - name: Build
         run: zig build -Doptimize=${{ matrix.optimize }}
@@ -68,8 +79,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Zig (from build.zig.zon)
-        uses: mlugg/setup-zig@v2
+      - name: Setup Zig
+        uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [tools]
+            zig = "${{ env.ZIG_VERSION }}"
 
       - name: Check gb_core freestanding (Debug)
         run: zig build check-core-freestanding -Doptimize=Debug
