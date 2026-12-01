@@ -27,22 +27,26 @@
 ## Getting Started
 
 ```sh
-# Build the emulator
+# Build the core library (gb_core) and headless CLI runner (gb_cli)
 zig build
 
-# Run unit & ROM tests
+# Run unit tests and the headless CLI smoke test
 zig build test
 
-# Launch with a ROM
+# Run a ROM with the headless CLI test runner (gb_cli)
 zig build run -- path/to/rom.gb
+
+# View all gb_cli options (--max-cycles, --entry, --ref-image, --dump-fb, --expect-serial, --expect-breakpoint, --stop-on-halt, --quiet)
+zig build run -- --help
 ```
 
 ## Emulation Status
 
 | Subsystem | Scope | Status |
 | :--- | :--- | :---: |
-| **CPU (SM83)** | Instruction set, CB-prefixed ops, interrupts, HALT/STOP | Planned |
-| **Bus & Timers** | M-cycle ticking, DIV/TIMA/TMA/TAC, OAM DMA | Planned |
+| **Headless CLI (`gb_cli`)** | T-cycle budget stepping, serial & `ld b, b` breakpoint assertions, PPM dump, PPM/PGM/PNG reference image comparison | Done |
+| **CPU (SM83)** | Registers, flags, DMG post-boot state, minimal bring-up opcodes; full instruction set, CB-prefixed ops, interrupts, HALT/STOP | In Progress |
+| **Bus & Timers** | Flat 64 KiB bus, M-cycle ticking, serial (`SB`/`SC`) capture; DIV/TIMA/TMA/TAC timers, OAM DMA | In Progress |
 | **PPU** | Background, Window, Sprites, STAT/VBlank interrupts | Planned |
 | **Cartridge / MBC** | ROM-only, MBC1, MBC3, MBC5, battery-backed SRAM | Planned |
 | **APU** | Pulse 1 & 2, Wave, Noise channels | Planned |
